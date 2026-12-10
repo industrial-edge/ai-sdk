@@ -783,6 +783,29 @@
   
   
     <li class="md-nav__item">
+      <a href="../deploy/input_synchronization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    input_synchronization
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../deploy/pipeline.html" class="md-nav__link">
         
   
@@ -1891,15 +1914,15 @@ manage containers.</p>
                 <summary>Source code in <code>sdk/simaticai/testing/docker_venv.py</code></summary>
                 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="19 "></span><span class="k">class</span><span class="w"> </span><span class="nc">VesselBaseDocker</span><span class="p">:</span>
 <span class="linenos" data-linenos="20 "></span>    <span class="n">is_vessel</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># True when running in a Docker container</span>
-<span class="linenos" data-linenos="21 "></span>    <span class="n">python_3_11</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;python&#39;</span>
-<span class="linenos" data-linenos="22 "></span>    <span class="n">python_3_12</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;python&#39;</span>
+<span class="linenos" data-linenos="21 "></span>    <span class="n">python_3_12</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;python&#39;</span>
+<span class="linenos" data-linenos="22 "></span>    <span class="n">python_3_13</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;python&#39;</span>
 <span class="linenos" data-linenos="23 "></span>
 <span class="linenos" data-linenos="24 "></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="linenos" data-linenos="25 "></span>        <span class="k">if</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;/.ai_sdk_docker&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
 <span class="linenos" data-linenos="26 "></span>            <span class="bp">self</span><span class="o">.</span><span class="n">is_vessel</span> <span class="o">=</span> <span class="kc">True</span>
-<span class="linenos" data-linenos="27 "></span>            <span class="bp">self</span><span class="o">.</span><span class="n">python_default</span> <span class="o">=</span> <span class="s1">&#39;python3.11&#39;</span>
-<span class="linenos" data-linenos="28 "></span>            <span class="bp">self</span><span class="o">.</span><span class="n">python_3_11</span> <span class="o">=</span> <span class="s1">&#39;python3.11&#39;</span>
-<span class="linenos" data-linenos="29 "></span>            <span class="bp">self</span><span class="o">.</span><span class="n">python_3_12</span> <span class="o">=</span> <span class="s1">&#39;python3.12&#39;</span>
+<span class="linenos" data-linenos="27 "></span>            <span class="bp">self</span><span class="o">.</span><span class="n">python_default</span> <span class="o">=</span> <span class="s1">&#39;python3.13&#39;</span>
+<span class="linenos" data-linenos="28 "></span>            <span class="bp">self</span><span class="o">.</span><span class="n">python_3_12</span> <span class="o">=</span> <span class="s1">&#39;python3.12&#39;</span>
+<span class="linenos" data-linenos="29 "></span>            <span class="bp">self</span><span class="o">.</span><span class="n">python_3_13</span> <span class="o">=</span> <span class="s1">&#39;python3.13&#39;</span>
 <span class="linenos" data-linenos="30 "></span>
 <span class="linenos" data-linenos="31 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">_create_venv</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <span class="linenos" data-linenos="32 "></span><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
@@ -1914,10 +1937,10 @@ manage containers.</p>
 <span class="linenos" data-linenos="41 "></span>        <span class="n">python_path</span> <span class="o">=</span> <span class="n">context_dir</span> <span class="o">/</span> <span class="s2">&quot;bin&quot;</span> <span class="o">/</span> <span class="s2">&quot;python&quot;</span>
 <span class="linenos" data-linenos="42 "></span>
 <span class="linenos" data-linenos="43 "></span>        <span class="k">match</span> <span class="n">version</span><span class="p">:</span>
-<span class="linenos" data-linenos="44 "></span>            <span class="k">case</span> <span class="s2">&quot;3.11&quot;</span><span class="p">:</span>
-<span class="linenos" data-linenos="45 "></span>                <span class="n">python</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">python_3_11</span>
-<span class="linenos" data-linenos="46 "></span>            <span class="k">case</span> <span class="s2">&quot;3.12&quot;</span><span class="p">:</span>
-<span class="linenos" data-linenos="47 "></span>                <span class="n">python</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">python_3_12</span>
+<span class="linenos" data-linenos="44 "></span>            <span class="k">case</span> <span class="s2">&quot;3.12&quot;</span><span class="p">:</span>
+<span class="linenos" data-linenos="45 "></span>                <span class="n">python</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">python_3_12</span>
+<span class="linenos" data-linenos="46 "></span>            <span class="k">case</span> <span class="s2">&quot;3.13&quot;</span><span class="p">:</span>
+<span class="linenos" data-linenos="47 "></span>                <span class="n">python</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">python_3_13</span>
 <span class="linenos" data-linenos="48 "></span>            <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
 <span class="linenos" data-linenos="49 "></span>                <span class="n">python</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">python_default</span>
 <span class="linenos" data-linenos="50 "></span>        <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Creating virtual environment for Python &#39;</span><span class="si">{</span><span class="n">version</span><span class="si">}</span><span class="s2">&#39; in &#39;</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/.venv&#39; with Python </span><span class="si">{</span><span class="n">python</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>

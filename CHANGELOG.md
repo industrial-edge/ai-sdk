@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: 2025 Siemens AG
+SPDX-FileCopyrightText: Copyright (C) 2023 Siemens AG
 
 SPDX-License-Identifier: MIT
 -->
@@ -9,14 +9,39 @@ AI Software Development Kit
 
 Known issues:
 
--   Docker image for tests does not contain Python 3.12 yet, so that only can be used for testing GPURuntime component or PythonComponent with Python 3.11.
 -   The setuptools package which was part of a standard Python installation was removed in Python 3.12, it needs to be manually added to the project's requirements if still needed.
--   Python 3.8.10 is the final regular bugfix release of Python 3.8 with binary installers. We recommend you to use the most recent bugfix release of Python 3.8 for productive use. For non-productive use, you can attempt using AI SDK with Python 3.8.10.
 -   AI SDK has only been tested on 64-bit platforms. We do not recommend using AI SDK on 32-bit platforms.
--   The local pipeline runner might exceed the maximum path length allowed on Windows by default. To resolve this, please see the following article: https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?tabs=registry
--   As no TensorFlow Lite 2.7.0 installer was published for Windows systems, you cannot use the local pipeline runner on Windows to execute the TensorFlow Lite based pipeline packages, like the one provided in the Image Classification project template.
--   Markuppy is a new dependency in AI SDK 1.4.1 which is available as a source only wheel. As a consequence, you cannot simply include AI SDK 1.4.1 in a pipeline package, like you could in previous versions of AI SDK. As a workaround, you can include earlier version of AI SDK or include a manually created wheel of Markuppy along with AI SDK 1.4.1 in the pipeline package.
--   Python 3.7.x ≤ 3.11.2 - Remote Security Bypass Vulnerability - CVE-2023-24329 - AI SDK is not using blocklisting and hence is not affected
+-   At the moment Local pipeline runner can not be used on Windows.
+
+## 2.10.0
+
+New features:
+
+-   Enabled Python versions for a `PythonComponent` is **3.12** and **3.13**.
+-   Input synchronization is configurable for the pipeline
+-   Enable parallel step execution for GPU components
+-   Enable step input processing from multiple step outputs
+
+Changed:
+
+-    AI SDK python runner now supports the testing of python components with Python 3.13 version
+
+Security upgrades:
+
+-   Python 3.11.x <= 3.11.15 - Multiple Vulnerabilities - upgraded to 3.11.16
+-   Python 3.12.x <= 3.12.13 - Multiple Vulnerabilities - upgraded to 3.12.14
+-   Python Package: pip ≤ 26.1.1 - Remote Path Traversal Vulnerability - upgraded to 26.2
+-   Python Package: pip ≤ 26.0.1 - Local Data Manipulation Vulnerability - CVE-2026-3219 - upgraded to 26.2
+-   Python Package: idna < 3.15 - Remote Regular Expression Denial of Service Vulnerability - GHSA-65pc-fj4g-8rjx - upgraded to 3.18
+-   Python Package: urllib3 < 2.7.0 - Multiple Vulnerabilities - GHSA-qccp-gfcp-xxvc, GHSA-mf9v-mfxr-j63j - upgraded to 2.7.0
+-   Python Package: requests < 2.33.0 - Local File Inclusion Vulnerability - GHSA-gc5v-m9x4-r6x2 - upgraded to 2.34.2
+
+Fixed issues:
+
+- Extend package vulnerability reporter's request exceptions to handle connection error as well
+- AI SDK local runner raises error on missing output value from process_input()
+- Enable local pipeline runner to set secret parameters
+- AI SDK raises an error when handling the pipeline's README.html on non-UTF-8 windows locales (fixing 'charmap' codec error)
 
 ## 2.9.0
 
@@ -53,7 +78,6 @@ New features:
 -   A pipeline with RIB connection logs error level messages (but still constructs the pipeline package) if the pipeline variable type is not supported. Array type pipeline variables must be provided with (non-zero) length.
 -   Pipeline report files and pipeline execution report files now contain error level log messages.
 -   RIB Cycle Time can be set for a pipeline.
-
 
 Fixed issues:
 
@@ -97,7 +121,6 @@ New features:
 Fixed issues:
 
 -   Pipeline.export() checks the final size of the pipeline package correctly.
-
 
 ## 2.5.1
 
@@ -166,7 +189,6 @@ Deprecated features:
 Fixed issues:
 -   Python 3.10.x ≤ 3.10.14 - Multiple Vulnerabilities - 3.10.15
 -   Python 3.11.x ≤ 3.11.9 - Multiple Vulnerabilities - 3.11.10
-
 
 ## 2.2.0
 

@@ -785,6 +785,29 @@
   
   
     <li class="md-nav__item">
+      <a href="input_synchronization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    input_synchronization
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="pipeline.html" class="md-nav__link">
         
   
@@ -1917,7 +1940,7 @@
 <span class="linenos" data-linenos="203 "></span><span class="sd">    &quot;&quot;&quot;</span>
 <span class="linenos" data-linenos="204 "></span>    <span class="n">pipelinePage</span> <span class="o">=</span> <span class="n">_PipelinePage</span><span class="p">(</span><span class="n">pipeline</span><span class="p">)</span>
 <span class="linenos" data-linenos="205 "></span>    <span class="n">readme_html_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">destination</span><span class="p">)</span> <span class="o">/</span> <span class="n">README_HTML</span>
-<span class="linenos" data-linenos="206 "></span>    <span class="n">readme_html_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">pipelinePage</span><span class="o">.</span><span class="fm">__str__</span><span class="p">())</span>
+<span class="linenos" data-linenos="206 "></span>    <span class="n">readme_html_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">pipelinePage</span><span class="o">.</span><span class="fm">__str__</span><span class="p">(),</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>

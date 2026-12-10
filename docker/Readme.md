@@ -1,8 +1,9 @@
 <!--
-SPDX-FileCopyrightText: 2025 Siemens AG
+SPDX-FileCopyrightText: Copyright (C) 2023 Siemens AG
 
 SPDX-License-Identifier: MIT
 -->
+
 # Using LocalPipelineRunner in Docker environment
 
 This document explains how to create a Docker image that closely matches the environment used by the Pipeline in the AI Inference Server.
@@ -47,20 +48,17 @@ endif
 stop
 @enduml
 ```
-
 ## Building the Docker Image
 
-This workflow outlines the steps to prepare and build the Docker image for a Python-based vessel application. To create the Docker image, you must use the actual version of the `simaticai` package (represented as x.y.z in these examples). As a best practice, create Docker images with the same tag as the AI SDK version, as this enables the creation of distinct images for testing purposes.
+This workflow outlines the steps to prepare and build the Docker image for a Python-based vessel application. As a best practice create Docker images with a tag corresponding to the latest AI SDK version, as this enables the creation of distinct images for testing purposes. Build the image with the following commands:
 
 ```commandline
-cp simaticai-x.y.z-py3-none-any.whl docker
 cd docker
 docker build -t iai-sdk-python-runner:x.z.y .
 ```
 
-1. Copy the required Python wheel file (`simaticai-x.y.z-py3-none-any.whl`) into the `docker` directory. This file contains the necessary Python package for the application.
-2. Change the working directory to `docker` to access the Docker build context and Dockerfile.
-3. Build the `iai-sdk-python-runner:x.y.z` image using the multi-stage `Dockerfile`. The build produces the base stage and final runtime stage in a single invocation, which is compatible with Kaniko.
+1. Change the working directory to `docker` to access the Docker build context and Dockerfile.
+2. Build the `iai-sdk-python-runner:x.y.z` image using the multi-stage `Dockerfile`. The build produces the base stage and final runtime stage in a single invocation, which is compatible with Kaniko.
 
 ## Running the Pipeline
 
