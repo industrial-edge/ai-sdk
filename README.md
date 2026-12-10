@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: Copyright (C) 2023 Siemens AG
+
+SPDX-License-Identifier: MIT
+-->
+
 <img src="https://github.com/industrial-edge/ai-sdk/raw/main/documentation/assets/images/logo-siemens.png" width="120px" />
 <br/>
 

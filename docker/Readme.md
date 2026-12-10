@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: Copyright (C) 2023 Siemens AG
+
+SPDX-License-Identifier: MIT
+-->
+
 # Using LocalPipelineRunner in Docker environment
 
 This document explains how to create a Docker image that closely matches the environment used by the Pipeline in the AI Inference Server.

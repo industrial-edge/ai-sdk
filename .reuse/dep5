@@ -58,6 +58,10 @@ Files: **/*.gz
 Copyright: 2025 Siemens AG
 License: MIT
 
+Files: **/*.tgz
+Copyright: 2025 Siemens AG
+License: MIT
+
 Files: **/*.zip
 Copyright: 2025 Siemens AG
 License: MIT
